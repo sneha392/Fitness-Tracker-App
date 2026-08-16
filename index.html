@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1120" />
+    <title>PulseFit | Fitness Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="enhancements.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#dashboard"><span class="brand-mark">⌁</span><span>pulse<span>fit</span></span></a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a class="active" href="#dashboard"><i>⌂</i> Dashboard</a>
+          <a href="#activity"><i>◌</i> Activity</a>
+          <a href="#progress"><i>↗</i> Progress</a>
+          <a href="#goals"><i>◎</i> Goals</a>
+        </nav>
+        <div class="sidebar-card">
+          <span class="mini-icon">✦</span>
+          <strong>Keep your streak alive!</strong>
+          <p>You've been active for <b id="streak">0 days</b>.</p>
+        </div>
+        <div class="profile"><div class="avatar">AK</div><div><strong>Alex Kumar</strong><small>Fitness enthusiast</small></div><button aria-label="More profile options">•••</button></div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <button class="mobile-menu" aria-label="Open navigation">☰</button>
+          <div><p class="eyebrow">TUESDAY, AUGUST 11</p><h1>Good morning, Alex <span>👋</span></h1></div>
+          <div class="header-actions"><button class="icon-button" aria-label="Notifications">♢<b></b></button><button class="date-button">▣ <span id="todayLabel">Today</span>⌄</button><button class="add-button" id="openLog">+ <span>Log activity</span></button></div>
+        </header>
+
+        <section class="hero" id="dashboard">
+          <div><p class="eyebrow">TODAY'S OVERVIEW</p><h2>Make every move <em>count.</em></h2><p class="hero-copy">Small, consistent actions create remarkable results. Here's how your day is shaping up.</p></div>
+          <div class="hero-art" aria-hidden="true"><span class="orb orb-one"></span><span class="orb orb-two"></span><div class="runner">🏃</div></div>
+        </section>
+
+        <section class="metrics" aria-label="Today's statistics">
+          <article class="metric-card steps-card"><div class="metric-icon">♧</div><div class="metric-text"><p>Steps</p><h3 id="stepsValue">0</h3><small>of <span id="stepsGoal">10,000</span> goal</small></div><div class="progress-ring" id="stepsRing"><span id="stepsPercent">0%</span></div></article>
+          <article class="metric-card calories-card"><div class="metric-icon">♨</div><div class="metric-text"><p>Calories burned</p><h3 id="calorieValue">0</h3><small>of <span id="calorieGoal">600</span> kcal goal</small></div><div class="progress-ring" id="calorieRing"><span id="caloriePercent">0%</span></div></article>
+          <article class="metric-card active-card"><div class="metric-icon">◷</div><div class="metric-text"><p>Active minutes</p><h3 id="minutesValue">0</h3><small>of <span id="minutesGoal">60</span> min goal</small></div><div class="progress-ring" id="minutesRing"><span id="minutesPercent">0%</span></div></article>
+          <article class="metric-card distance-card"><div class="metric-icon">⌁</div><div class="metric-text"><p>Distance</p><h3 id="distanceValue">0.0</h3><small>kilometres today</small></div><div class="metric-stat">⌁</div></article>
+        </section>
+
+        <section class="content-grid" id="progress">
+          <article class="panel chart-panel"><div class="panel-heading"><div><p class="eyebrow">THIS WEEK</p><h2>Activity summary</h2></div><select id="chartMetric" aria-label="Chart metric"><option value="calories">Calories</option><option value="steps">Steps</option><option value="minutes">Active minutes</option></select></div><div class="chart-wrap"><canvas id="activityChart" aria-label="Weekly activity chart"></canvas></div><div class="chart-legend"><span><i></i> This week</span><span class="muted">Daily average <b id="dailyAverage">0 kcal</b></span></div></article>
+          <article class="panel goals-panel" id="goals"><div class="panel-heading"><div><p class="eyebrow">YOUR TARGETS</p><h2>Daily goals</h2></div><button class="text-button" id="editGoals">Edit goals</button></div><div class="goal-list"><div><div class="goal-label"><span>♧ <b>Steps</b></span><strong id="goalStepsText">0 / 10,000</strong></div><div class="bar"><span id="goalStepsBar"></span></div></div><div><div class="goal-label"><span>♨ <b>Calories</b></span><strong id="goalCaloriesText">0 / 600 kcal</strong></div><div class="bar orange"><span id="goalCaloriesBar"></span></div></div><div><div class="goal-label"><span>◷ <b>Active time</b></span><strong id="goalMinutesText">0 / 60 min</strong></div><div class="bar purple"><span id="goalMinutesBar"></span></div></div></div><div class="goals-footer"><span>✨</span><p><b id="goalsMessage">Start your first activity</b><br /><small>Every bit of movement matters.</small></p></div></article>
+        </section>
+
+        <section class="insights-grid">
+          <article class="insight-card"><div class="insight-icon">↗</div><div><span class="eyebrow">WEEKLY CONSISTENCY</span><strong id="consistencyValue">0%</strong><p id="consistencyMessage">Log a workout to get started.</p></div></article>
+          <article class="insight-card"><div class="insight-icon orange-icon">⚡</div><div><span class="eyebrow">PERSONAL BEST</span><strong id="personalBest">—</strong><p id="personalBestMessage">Your achievements will appear here.</p></div></article>
+          <article class="insight-card action-insight"><div><span class="eyebrow">YOUR FITNESS DATA</span><p>Back up or share your activity records anytime.</p></div><div class="data-actions"><button id="exportData">Export</button><label class="import-label">Import<input id="importData" type="file" accept="application/json" /></label></div></article>
+        </section>
+
+        <section class="recent-section" id="activity"><div class="section-title"><div><p class="eyebrow">YOUR TIMELINE</p><h2>Recent activity</h2></div><div class="activity-controls"><select id="activityFilter" aria-label="Filter activities"><option value="all">All activities</option><option value="today">Today</option><option value="week">This week</option></select><button class="text-button" id="viewAll">View all</button></div></div><div class="activity-list" id="activityList"></div></section>
+      </main>
+    </div>
+
+    <dialog id="logDialog"><form id="activityForm" method="dialog"><div class="modal-heading"><div><p class="eyebrow">TRACK YOUR PROGRESS</p><h2 id="activityFormTitle">Log an activity</h2></div><button type="button" class="close" id="closeLog">×</button></div><input id="activityId" type="hidden" /><label>Activity type<select id="activityType" required><option value="Walking">Walking</option><option value="Running">Running</option><option value="Cycling">Cycling</option><option value="Strength training">Strength training</option><option value="Yoga">Yoga</option><option value="Other">Other</option></select></label><div class="form-grid"><label>Duration (minutes)<input id="activityDuration" type="number" min="1" placeholder="30" required /></label><label>Calories burned<input id="activityCalories" type="number" min="0" placeholder="250" required /></label></div><div class="form-grid"><label>Steps <input id="activitySteps" type="number" min="0" placeholder="Optional" /></label><label>Distance (km)<input id="activityDistance" type="number" min="0" step="0.1" placeholder="Optional" /></label></div><label>Activity date<input id="activityDate" type="date" required /></label><label>Notes <input id="activityNote" maxlength="60" placeholder="How did it go?" /></label><button class="submit-button" id="saveActivity" value="default">Save activity</button></form></dialog>
+    <dialog id="goalsDialog"><form id="goalsForm" method="dialog"><div class="modal-heading"><div><p class="eyebrow">PERSONALIZE YOUR PLAN</p><h2>Set daily goals</h2></div><button type="button" class="close" id="closeGoals">×</button></div><div class="form-grid"><label>Steps<input id="goalSteps" type="number" min="1" required /></label><label>Calories<input id="goalCalories" type="number" min="1" required /></label></div><label>Active minutes<input id="goalMinutes" type="number" min="1" required /></label><button class="submit-button" value="default">Save goals</button></form></dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
